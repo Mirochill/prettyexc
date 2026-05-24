@@ -10,13 +10,12 @@
     :license: 2-clause BSD.
 """
 
+import pkgutil
+
 try:
-    import pkg_resources
-except ImportError:
-    # pkg_resource is not available on Google App Engine
+    VERSION = pkgutil.get_data('prettyexc', 'version.txt').strip()
+except Exception:
     VERSION = None
-else:
-    VERSION = pkg_resources.resource_string('prettyexc', 'version.txt').strip()  # noqa
 
 from .environment import Environment
 from .core import PrettyException
